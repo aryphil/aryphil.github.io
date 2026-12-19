@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Philip Okpebru</title>
+<meta name="claude:search" content="Personal portfolio site for Philip Okpebru, a data analyst, AI evaluation specialist and data annotator based in Nigeria. Browse dashboard projects (bike sales, customer churn, marketing, video game sales), skills with proficiency levels, experience timeline and contact details. Clean analytics-style layout with light and dark themes.">
+<meta name="description" content="Philip Okpebru - Data Analyst, AI Evaluation Specialist and Data Annotator. Excel, SQL, Power BI and Power Query dashboards, AI response evaluation and data quality work.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout concept: a clean analyst's workbook. Sticky tab-style nav, a hero paired with a sample AI-review rubric card, then ruled sections with data-style meters. */
+:root {
+  --bg: #f3f6f8;
+  --surface: #ffffff;
+  --surface-2: #eaf0f3;
+  --ink: #0e1a26;
+  --muted: #526071;
+  --line: #d6dee5;
+  --accent: #0a7c73;
+  --accent-ink: #ffffff;
+  --accent-soft: #d9f0ed;
+  --signal: #c77d0a;
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0a1218; --surface: #111b24; --surface-2: #17232e; --ink: #e5edf3; --muted: #93a3b3;
+    --line: #243341; --accent: #3cc8b8; --accent-ink: #06201d; --accent-soft: #123530; --signal: #e8a74a;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0a1218; --surface: #111b24; --surface-2: #17232e; --ink: #e5edf3; --muted: #93a3b3;
+  --line: #243341; --accent: #3cc8b8; --accent-ink: #06201d; --accent-soft: #123530; --signal: #e8a74a;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+body::before {
+  content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px);
+  background: var(--surface); z-index: 30;
+}
+a { color: var(--accent); text-underline-offset: 3px; }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.12; margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
+p { margin: 0; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+.wrap {
+  max-width: 1080px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+/* Nav */
+.nav {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20;
+  background: var(--surface); border-bottom: 1px solid var(--line);
+}
+.nav .wrap { display: flex; align-items: center; gap: 1rem; min-height: 56px; }
+.brand { font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; color: var(--ink); text-decoration: none; white-space: nowrap; }
+.links { display: flex; gap: .25rem; margin-left: auto; overflow-x: auto; scrollbar-width: none; min-width: 0; }
+.links::-webkit-scrollbar { display: none; }
+.links a {
+  font-family: var(--font-mono); font-size: .78rem; color: var(--muted); text-decoration: none;
+  padding: .45rem .7rem; border-radius: 6px; white-space: nowrap;
+}
+.links a:hover { color: var(--ink); background: var(--surface-2); }
+.theme {
+  flex: none; width: 38px; height: 38px; border-radius: 8px; border: 1px solid var(--line);
+  background: var(--bg); color: var(--ink); cursor: pointer; display: grid; place-items: center;
+}
+.theme:hover { border-color: var(--accent); }
+.theme svg { width: 18px; height: 18px; }
+
+/* Hero */
+.hero { padding-block: clamp(2.5rem, 7vw, 5rem) clamp(2rem, 5vw, 3.5rem); }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; }
+.eyebrow { font-family: var(--font-mono); font-size: .78rem; color: var(--accent); letter-spacing: .06em; text-transform: uppercase; margin-bottom: 1rem; }
+.hero h1 { font-size: clamp(2.4rem, 6.4vw, 4.2rem); font-weight: 700; }
+.roles { margin-top: 1rem; font-size: 1.05rem; color: var(--muted); font-weight: 500; }
+.tagline { margin-top: 1.1rem; max-width: 52ch; font-size: 1.05rem; }
+.cta { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; }
+.btn {
+  display: inline-flex; align-items: center; gap: .5rem; font: 500 .95rem var(--font-body);
+  padding: .75rem 1.15rem; border-radius: 8px; text-decoration: none; cursor: pointer; border: 1px solid var(--line);
+  background: var(--surface); color: var(--ink);
+}
+.btn:hover { border-color: var(--accent); }
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.btn.primary:hover { filter: brightness(1.07); }
+
+.rubric { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 1.25rem; box-shadow: 0 1px 0 var(--line); min-width: 0; }
+.rubric-head { display: flex; justify-content: space-between; align-items: baseline; gap: .75rem; flex-wrap: wrap; margin-bottom: 1rem; }
+.rubric-head h2 { font-size: 1.05rem; }
+.tag { font-family: var(--font-mono); font-size: .7rem; color: var(--muted); }
+.crit { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr) 2rem; gap: .75rem; align-items: center; padding-block: .5rem; border-top: 1px solid var(--line); font-size: .9rem; }
+.crit:first-of-type { border-top: 0; }
+.crit .bar { height: 8px; border-radius: 99px; background: var(--surface-2); overflow: hidden; }
+.crit .bar i { display: block; height: 100%; background: var(--accent); border-radius: 99px; }
+.crit .val { font-family: var(--font-mono); font-size: .78rem; color: var(--muted); text-align: right; }
+.crit.flag .bar i { background: var(--signal); }
+.rubric-note { margin-top: .9rem; padding: .7rem .8rem; border-radius: 8px; background: var(--accent-soft); font-size: .84rem; }
+.rubric-note b { font-weight: 600; }
+
+/* Sections */
+section { padding-block: clamp(2.5rem, 6vw, 4.25rem); border-top: 1px solid var(--line); }
+.sec-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1rem; margin-bottom: 2rem; }
+.sec-head h2 { font-size: clamp(1.7rem, 4vw, 2.3rem); }
+.sec-head p { color: var(--muted); max-width: 46ch; }
+
+.about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3rem); }
+.about p { max-width: 62ch; }
+.about p + p { margin-top: 1rem; }
+.toolbelt { display: flex; flex-wrap: wrap; gap: .5rem; align-content: start; }
+.chip { font-family: var(--font-mono); font-size: .8rem; padding: .35rem .65rem; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
+
+/* Skills */
+.skill-groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+.group { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 1.25rem; min-width: 0; }
+.group h3 { font-size: 1.1rem; margin-bottom: 1rem; }
+.skill { display: flex; justify-content: space-between; align-items: center; gap: .75rem; padding-block: .45rem; border-top: 1px solid var(--line); font-size: .92rem; }
+.skill:first-of-type { border-top: 0; }
+.meter { display: flex; gap: 3px; flex: none; }
+.meter i { width: 14px; height: 6px; border-radius: 2px; background: var(--surface-2); }
+.meter i.on { background: var(--accent); }
+.soft-list { display: flex; flex-wrap: wrap; gap: .5rem; }
+
+/* Projects */
+.filters { display: flex; flex-wrap: wrap; gap: .5rem; }
+.filters button {
+  font: 500 .82rem var(--font-mono); padding: .45rem .8rem; border-radius: 6px; cursor: pointer;
+  border: 1px solid var(--line); background: var(--surface); color: var(--muted);
+}
+.filters button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+.project { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; min-width: 0; }
+.thumb { background: var(--surface-2); padding: 1rem 1.25rem; border-bottom: 1px solid var(--line); }
+.thumb svg { display: block; width: 100%; height: 110px; }
+.pbody { padding: 1.25rem; display: flex; flex-direction: column; gap: .9rem; flex: 1; }
+.pbody h3 { font-size: 1.25rem; }
+.tools { font-family: var(--font-mono); font-size: .74rem; color: var(--accent); letter-spacing: .02em; }
+.pbody ul { margin: 0; padding-left: 1.1rem; display: grid; gap: .2rem; font-size: .92rem; }
+.impact { font-size: .9rem; padding: .6rem .75rem; border-radius: 8px; background: var(--accent-soft); }
+.pfoot { margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: .75rem; flex-wrap: wrap; font-size: .85rem; }
+.cat { font-family: var(--font-mono); font-size: .72rem; color: var(--muted); }
+.noshot { font-family: var(--font-mono); font-size: .72rem; color: var(--muted); }
+
+/* Experience */
+.timeline { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.25rem; }
+.timeline li { display: grid; grid-template-columns: 10rem minmax(0, 1fr); gap: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
+.timeline li:first-child { border-top: 0; padding-top: 0; }
+.kind { font-family: var(--font-mono); font-size: .76rem; color: var(--accent); text-transform: uppercase; letter-spacing: .05em; padding-top: .35rem; }
+.timeline h3 { font-size: 1.3rem; margin-bottom: .6rem; }
+.timeline ul { margin: .5rem 0 0; padding-left: 1.1rem; display: grid; gap: .15rem; columns: 2; column-gap: 2rem; }
+.timeline li p { max-width: 60ch; }
+
+/* Why / certs / contact */
+.why { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; padding: 0; margin: 0; list-style: none; }
+.why li { display: flex; gap: .7rem; align-items: flex-start; padding: 1rem; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+.why svg { flex: none; width: 20px; height: 20px; color: var(--accent); margin-top: 2px; }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+.panel { background: var(--surface); border: 1px dashed var(--line); border-radius: 12px; padding: 1.5rem; min-width: 0; }
+.panel h3 { font-size: 1.1rem; margin-bottom: .5rem; }
+.panel p { color: var(--muted); }
+
+.contact { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(1.5rem, 4vw, 3rem); }
+.facts { display: grid; gap: 1rem; align-content: start; }
+.fact { display: grid; gap: .15rem; }
+.fact span.k { font-family: var(--font-mono); font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.fact .row { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
+.copy { font: 500 .75rem var(--font-mono); padding: .25rem .55rem; border-radius: 6px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
+.copy:hover { border-color: var(--accent); }
+form { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 1.25rem; display: grid; gap: .9rem; min-width: 0; }
+label { font-size: .85rem; font-weight: 500; display: grid; gap: .35rem; }
+input, textarea {
+  font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: .65rem .75rem; width: 100%;
+}
+textarea { min-height: 120px; resize: vertical; }
+input:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.draft { display: none; gap: .6rem; padding: .9rem; border-radius: 8px; background: var(--accent-soft); font-size: .88rem; }
+.draft.show { display: grid; }
+.draft pre { margin: 0; white-space: pre-wrap; word-break: break-word; font-family: var(--font-mono); font-size: .8rem; }
+
+footer { border-top: 1px solid var(--line); padding-block: 2rem; color: var(--muted); font-size: .85rem; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem; }
+
+@media (max-width: 860px) {
+  .hero-grid, .about, .contact { grid-template-columns: minmax(0, 1fr); }
+  .skill-groups { grid-template-columns: minmax(0, 1fr); }
+  .why { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .timeline li { grid-template-columns: minmax(0, 1fr); gap: .25rem; }
+  .brand { font-size: .95rem; }
+}
+@media (max-width: 640px) {
+  .projects, .two, .why { grid-template-columns: minmax(0, 1fr); }
+  .timeline ul { columns: 1; }
+  .crit { grid-template-columns: 7rem minmax(0, 1fr) 1.75rem; gap: .5rem; }
+  .nav .wrap { gap: .5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; animation: none !important; }
+}
+</style>
+
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">Philip Okpebru</a>
+    <nav class="links" aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="theme" id="theme" type="button" aria-label="Toggle light and dark theme">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Nigeria &middot; Open to remote work</p>
+        <h1>Philip Okpebru</h1>
+        <p class="roles">Data Analyst &middot; AI Evaluation Specialist &middot; Data Annotator</p>
+        <p class="tagline">Turning raw data into actionable insights through analytics, visualization, and AI evaluation.</p>
+        <div class="cta">
+          <a class="btn primary" href="#projects">View projects</a>
+          <a class="btn" href="#contact">Get in touch</a>
+          <a class="btn" href="https://github.com/aryphil" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+
+      <aside class="rubric" aria-label="Sample AI response review rubric">
+        <div class="rubric-head">
+          <h2>Response review</h2>
+          <span class="tag">Sample rubric</span>
+        </div>
+        <div class="crit"><span>Accuracy</span><div class="bar"><i style="width:92%"></i></div><span class="val">4.6</span></div>
+        <div class="crit"><span>Relevance</span><div class="bar"><i style="width:88%"></i></div><span class="val">4.4</span></div>
+        <div class="crit"><span>Consistency</span><div class="bar"><i style="width:76%"></i></div><span class="val">3.8</span></div>
+        <div class="crit"><span>Safety</span><div class="bar"><i style="width:100%"></i></div><span class="val">5.0</span></div>
+        <div class="crit flag"><span>Guideline fit</span><div class="bar"><i style="width:56%"></i></div><span class="val">2.8</span></div>
+        <p class="rubric-note"><b>Feedback:</b> Facts check out, but the answer ignores the requested format. Revise to follow the guidelines.</p>
+      </aside>
+    </div>
+  </div>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="sec-head"><h2>About me</h2></div>
+      <div class="about">
+        <div>
+          <p>I'm a detail-oriented Data Analyst with experience in data cleaning, analysis, dashboard creation, AI evaluation, and data annotation. I enjoy transforming complex datasets into meaningful insights that support better business decisions.</p>
+          <p>My background includes working with Excel, SQL, Power BI, Power Query, and AI quality evaluation projects. I'm passionate about solving problems, improving data quality, and continuously learning new technologies.</p>
+        </div>
+        <div>
+          <p class="tag" style="margin-bottom:.75rem">Tools I work with</p>
+          <div class="toolbelt" id="toolbelt"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <div class="sec-head"><h2>Skills</h2><p>Bars show how comfortable I am with each tool or practice, from learning to expert.</p></div>
+      <div class="skill-groups" id="skillGroups"></div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Projects</h2>
+        <div class="filters" role="group" aria-label="Filter projects" id="filters"></div>
+      </div>
+      <div class="projects" id="projectList"></div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <div class="sec-head"><h2>Experience</h2></div>
+      <ol class="timeline">
+        <li>
+          <span class="kind">AI evaluation</span>
+          <div>
+            <h3>AI Evaluation Specialist</h3>
+            <p>Reviewed AI-generated responses and provided structured feedback to improve model quality.</p>
+            <ul><li>Accuracy</li><li>Relevance</li><li>Consistency</li><li>Safety</li><li>Guideline compliance</li></ul>
+          </div>
+        </li>
+        <li>
+          <span class="kind">Annotation</span>
+          <div>
+            <h3>Data Annotator</h3>
+            <p>Worked on annotation tasks that depend on careful reading and consistent judgment.</p>
+            <ul><li>Data labeling</li><li>Classification</li><li>Quality review</li><li>Validation</li><li>Instruction following</li></ul>
+          </div>
+        </li>
+        <li>
+          <span class="kind">Analytics</span>
+          <div>
+            <h3>Data Analyst</h3>
+            <p>Took raw datasets through to reports and presented what they showed.</p>
+            <ul><li>Cleaning raw datasets</li><li>Building dashboards</li><li>Writing SQL queries</li><li>Preparing reports</li><li>Identifying trends</li><li>Presenting insights</li></ul>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="why">
+    <div class="wrap">
+      <div class="sec-head"><h2>Why work with me</h2></div>
+      <ul class="why" id="whyList"></ul>
+    </div>
+  </section>
+
+  <section id="proof">
+    <div class="wrap two">
+      <div class="panel">
+        <h3>Certifications</h3>
+        <p>Certifications will be listed here as I earn them.</p>
+      </div>
+      <div class="panel">
+        <h3>Testimonials</h3>
+        <p>Available upon request.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="sec-head"><h2>Contact</h2><p>Hiring for a data or AI evaluation role? Send a note and I'll reply.</p></div>
+      <div class="contact">
+        <div class="facts">
+          <div class="fact"><span class="k">Email</span><div class="row"><span id="email">Okpebruphilip@gmail.com</span><button class="copy" type="button" data-copy="Okpebruphilip@gmail.com">Copy</button></div></div>
+          <div class="fact"><span class="k">Location</span><span>Nigeria</span></div>
+          <div class="fact"><span class="k">GitHub</span><a href="https://github.com/aryphil" target="_blank" rel="noopener">github.com/aryphil</a></div>
+        </div>
+        <form id="contactForm" novalidate>
+          <label for="cName">Your name<input id="cName" type="text" autocomplete="name" placeholder="Jane Doe"></label>
+          <label for="cMsg">Message<textarea id="cMsg" placeholder="Tell me about the role or project."></textarea></label>
+          <button class="btn primary" type="submit">Write my message</button>
+          <div class="draft" id="draft" aria-live="polite">
+            <p>This page can't send mail by itself. Copy the message below and email it to Okpebruphilip@gmail.com.</p>
+            <pre id="draftText"></pre>
+            <button class="copy" type="button" id="copyDraft" style="justify-self:start">Copy message</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap"><span>Philip Okpebru</span><span>Data analytics &middot; AI evaluation &middot; Data annotation</span></div>
+</footer>
+
+<script>
+var TOOLS = ["Excel", "SQL", "Power BI", "Power Query", "GitHub", "Google Sheets", "Microsoft Office"];
+
+/* Levels run 1 (learning) to 5 (expert). Edit freely. */
+var SKILLS = [
+  { title: "Data Analytics", items: [
+    ["Microsoft Excel", 5], ["Power Query", 4], ["SQL", 4], ["Power BI", 4], ["Data Cleaning", 5],
+    ["Data Visualization", 4], ["Dashboard Development", 4], ["KPI Reporting", 4], ["Business Analysis", 4] ] },
+  { title: "AI & Data Quality", items: [
+    ["AI Response Evaluation", 5], ["Data Annotation", 5], ["Quality Assurance", 4], ["Prompt Evaluation", 4],
+    ["Error Detection", 5], ["Guideline Compliance", 5] ] },
+  { title: "Soft Skills", soft: ["Critical Thinking", "Problem Solving", "Communication", "Attention to Detail", "Team Collaboration", "Time Management"] }
+];
+
+var THUMBS = {
+  bars: '<svg viewBox="0 0 240 110" role="img" aria-label="Illustrative bar chart preview"><g fill="var(--line)"><rect x="8" y="94" width="224" height="1.5"/></g><g fill="var(--accent)"><rect x="18" y="52" width="22" height="42" rx="2"/><rect x="52" y="30" width="22" height="64" rx="2"/><rect x="86" y="44" width="22" height="50" rx="2"/><rect x="120" y="18" width="22" height="76" rx="2"/><rect x="154" y="38" width="22" height="56" rx="2"/></g><rect x="188" y="26" width="42" height="68" rx="2" fill="var(--signal)"/></svg>',
+  line: '<svg viewBox="0 0 240 110" role="img" aria-label="Illustrative line chart preview"><g stroke="var(--line)" stroke-width="1.5"><path d="M8 94H232M8 62H232M8 30H232"/></g><path d="M12 24 C50 30 70 42 100 52 S160 74 228 82" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/><path d="M12 70 C60 66 90 58 130 48 S190 30 228 22" fill="none" stroke="var(--signal)" stroke-width="3" stroke-linecap="round"/></svg>',
+  kpi: '<svg viewBox="0 0 240 110" role="img" aria-label="Illustrative KPI tiles preview"><g fill="var(--surface)" stroke="var(--line)" stroke-width="1.5"><rect x="8" y="8" width="70" height="44" rx="6"/><rect x="85" y="8" width="70" height="44" rx="6"/><rect x="162" y="8" width="70" height="44" rx="6"/></g><g fill="var(--accent)"><rect x="18" y="20" width="30" height="8" rx="2"/><rect x="95" y="20" width="38" height="8" rx="2"/><rect x="172" y="20" width="26" height="8" rx="2"/></g><g fill="var(--muted)" opacity=".45"><rect x="18" y="36" width="46" height="5" rx="2"/><rect x="95" y="36" width="40" height="5" rx="2"/><rect x="172" y="36" width="48" height="5" rx="2"/></g><path d="M12 98 L52 82 L92 88 L132 68 L172 74 L228 58" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  hbars: '<svg viewBox="0 0 240 110" role="img" aria-label="Illustrative ranked bars preview"><g fill="var(--accent)"><rect x="8" y="10" width="200" height="14" rx="3"/><rect x="8" y="34" width="156" height="14" rx="3"/><rect x="8" y="58" width="118" height="14" rx="3"/></g><rect x="8" y="82" width="74" height="14" rx="3" fill="var(--signal)"/></svg>'
+};
+
+var PROJECTS = [
+  { name: "Bike Sales Dashboard", cat: "Dashboards", tools: "Excel \u2022 Pivot Tables \u2022 Charts \u2022 Dashboard", thumb: "bars",
+    text: "Built an interactive dashboard analyzing bike sales performance across customer demographics, income levels, education, and commute distance.",
+    list: ["Interactive dashboard", "Dynamic filtering", "Customer segmentation", "Sales insights"],
+    link: "https://github.com/aryphil/Bike-Sales-Analysis-Excel" },
+  { name: "Customer Churn Analysis", cat: "Dashboards", tools: "Power Query \u2022 Excel \u2022 Dashboard", thumb: "line",
+    text: "Created a customer churn dashboard that tracks:",
+    list: ["Churn rate", "Customer segments", "Contract length", "Support calls", "Regional performance"],
+    impact: "Business impact: reduced manual reporting by automating data preparation using Power Query." },
+  { name: "Marketing Performance Dashboard", cat: "Dashboards", tools: "Excel", thumb: "kpi",
+    text: "A dashboard that keeps marketing results in one place:",
+    list: ["Campaign performance", "Customer acquisition", "ROI tracking", "Interactive KPIs"] },
+  { name: "Video Game Sales Analysis", cat: "Analysis", tools: "Sales trend analysis", thumb: "hbars",
+    text: "Global video game sales trends across platforms, genres, publishers, and regions, presented using visual storytelling.",
+    list: ["Platforms", "Genres", "Publishers", "Regions"] }
+];
+
+var WHY = ["Strong analytical mindset", "High attention to detail", "AI evaluation experience", "Dashboard development", "Data cleaning expertise", "Continuous learner"];
+var CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+
+function el(html) { var t = document.createElement("template"); t.innerHTML = html.trim(); return t.content.firstChild; }
+function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+
+/* Tools */
+var tb = document.getElementById("toolbelt");
+TOOLS.forEach(function (t) { tb.appendChild(el('<span class="chip">' + esc(t) + "</span>")); });
+
+/* Skills */
+var sg = document.getElementById("skillGroups");
+SKILLS.forEach(function (g) {
+  var box = el('<div class="group"><h3>' + esc(g.title) + "</h3></div>");
+  if (g.soft) {
+    var wrap = el('<div class="soft-list"></div>');
+    g.soft.forEach(function (s) { wrap.appendChild(el('<span class="chip">' + esc(s) + "</span>")); });
+    box.appendChild(wrap);
+  } else {
+    g.items.forEach(function (it) {
+      var dots = "";
+      for (var i = 1; i <= 5; i++) dots += '<i class="' + (i <= it[1] ? "on" : "") + '"></i>';
+      box.appendChild(el('<div class="skill"><span>' + esc(it[0]) + '</span><span class="meter" role="img" aria-label="' + it[1] + ' out of 5">' + dots + "</span></div>"));
+    });
+  }
+  sg.appendChild(box);
+});
+
+/* Projects + filter */
+var list = document.getElementById("projectList");
+var filters = document.getElementById("filters");
+var cats = ["All"]; PROJECTS.forEach(function (p) { if (cats.indexOf(p.cat) < 0) cats.push(p.cat); });
+var active = "All";
+
+function renderProjects() {
+  list.innerHTML = "";
+  PROJECTS.filter(function (p) { return active === "All" || p.cat === active; }).forEach(function (p) {
+    var ul = p.list.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("");
+    var foot = p.link
+      ? '<a href="' + esc(p.link) + '" target="_blank" rel="noopener">View on GitHub &rarr;</a>'
+      : '<span class="noshot">Repository coming soon</span>';
+    list.appendChild(el(
+      '<article class="project"><div class="thumb" aria-hidden="false">' + THUMBS[p.thumb] + '</div><div class="pbody">' +
+      "<h3>" + esc(p.name) + '</h3><p class="tools">' + esc(p.tools) + "</p><p>" + esc(p.text) + "</p><ul>" + ul + "</ul>" +
+      (p.impact ? '<p class="impact">' + esc(p.impact) + "</p>" : "") +
+      '<div class="pfoot">' + foot + '<span class="cat">' + esc(p.cat) + "</span></div></div></article>"
+    ));
+  });
+}
+cats.forEach(function (c) {
+  var b = el('<button type="button" aria-pressed="' + (c === active) + '">' + esc(c) + "</button>");
+  b.addEventListener("click", function () {
+    active = c;
+    filters.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+    renderProjects();
+  });
+  filters.appendChild(b);
+});
+renderProjects();
+
+/* Why */
+var wl = document.getElementById("whyList");
+WHY.forEach(function (w) { wl.appendChild(el("<li>" + CHECK + "<span>" + esc(w) + "</span></li>")); });
+
+/* Copy helper */
+function copyText(text, btn) {
+  var done = function () { var old = btn.textContent; btn.textContent = "Copied"; setTimeout(function () { btn.textContent = old; }, 1400); };
+  var fallback = function () {
+    var ta = document.createElement("textarea"); ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); done(); } catch (e) { btn.textContent = "Select and copy"; }
+    ta.remove();
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
+}
+document.querySelectorAll("[data-copy]").forEach(function (b) { b.addEventListener("click", function () { copyText(b.getAttribute("data-copy"), b); }); });
+
+/* Contact form */
+var form = document.getElementById("contactForm");
+var draft = document.getElementById("draft");
+var draftText = document.getElementById("draftText");
+form.addEventListener("submit", function (e) {
+  e.preventDefault();
+  var n = document.getElementById("cName").value.trim() || "(your name)";
+  var m = document.getElementById("cMsg").value.trim() || "(your message)";
+  draftText.textContent = "To: Okpebruphilip@gmail.com\nSubject: Hello from " + n + "\n\nHi Philip,\n\n" + m + "\n\nBest,\n" + n;
+  draft.classList.add("show");
+});
+document.getElementById("copyDraft").addEventListener("click", function (e) { copyText(draftText.textContent, e.currentTarget); });
+
+/* Theme toggle */
+var root = document.documentElement;
+try { var saved = localStorage.getItem("po-theme"); if (saved) root.setAttribute("data-theme", saved); } catch (e) {}
+document.getElementById("theme").addEventListener("click", function () {
+  var isDark = root.getAttribute("data-theme") === "dark" ||
+    (!root.getAttribute("data-theme") && window.matchMedia("(prefers-color-scheme: dark)").matches);
+  var next = isDark ? "light" : "dark";
+  root.setAttribute("data-theme", next);
+  try { localStorage.setItem("po-theme", next); } catch (e) {}
+});
+</script>
+
+</body>
+</html>
